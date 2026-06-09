@@ -5,8 +5,8 @@ metadata:
   namespace: default
 spec:
   selector:
-    app: poll        # cible tous les pods avec ce label
+    app: poll        
   ports:
   - port: 80
     targetPort: 80
-  type: ClusterIP    # uniquement accessible depuis l'intérieur du cluster
+  type: ClusterIP   
