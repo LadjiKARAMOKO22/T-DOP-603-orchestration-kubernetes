@@ -15,7 +15,7 @@ spec:
       labels:
         app: traefik
     spec:
-      serviceAccountName: traefik
+      serviceAccountName: traefik-account
       restartPolicy: Always
       affinity:
         podAntiAffinity:

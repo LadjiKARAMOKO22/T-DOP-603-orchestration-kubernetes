@@ -34,5 +34,5 @@ spec:
         - name: REDIS_HOST
           valueFrom:
             configMapKeyRef:
-              name: postgres-configmap
+              name: redis
               key: REDIS_HOST

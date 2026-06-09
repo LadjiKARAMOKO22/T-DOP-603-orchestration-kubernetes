@@ -26,6 +26,6 @@ spec:
             - configMapRef:
                 name: redis
             - configMapRef:
-                name: postgres
+                name: postgres-configmap
             - secretRef:
-                name: postgres
+                name: postgres-secret
