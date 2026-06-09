@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: postgres
-        image: postgres:14
+        image: postgres:9.6
         ports:
         - containerPort: 5432
         resources:

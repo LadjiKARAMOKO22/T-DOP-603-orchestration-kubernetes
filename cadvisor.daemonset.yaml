@@ -12,6 +12,7 @@ spec:
       labels:
         app: cadvisor
     spec:
+      automountServiceAccountToken: false
       restartPolicy: Always
       containers:
         - name: cadvisor
