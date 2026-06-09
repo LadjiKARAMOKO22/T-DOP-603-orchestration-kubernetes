@@ -4,7 +4,7 @@ metadata:
   name: postgres-configmap
   namespace: default
 data:
-  POSTGRES_HOST: postgres    # nom du Service Kubernetes postgres
+  POSTGRES_HOST: postgres    
   POSTGRES_PORT: "5432"
   POSTGRES_DB: poll
-  REDIS_HOST: redis          # nom du Service Kubernetes redis
+  REDIS_HOST: redis          
