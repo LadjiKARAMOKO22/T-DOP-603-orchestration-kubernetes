@@ -1,11 +1,10 @@
-# 1. ServiceAccount — l'identité de Traefik dans le cluster
+
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: traefik-account
   namespace: kube-public
 ---
-# 2. ClusterRole — les permissions (lecture des ingress, services, endpoints)
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -21,7 +20,6 @@ rules:
   resources: ["ingresses/status"]
   verbs: ["update"]
 ---
-# 3. ClusterRoleBinding — lie le ServiceAccount au ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
