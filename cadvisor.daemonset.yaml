@@ -17,8 +17,7 @@ spec:
         image: gcr.io/cadvisor/cadvisor:latest
         ports:
         - containerPort: 8080
-        restartPolicy: Always  # via le champ restartPolicy du pod
-      # montages de volumes système nécessaires à cAdvisor
+        restartPolicy: Always  
       volumes:
       - name: rootfs
         hostPath:
