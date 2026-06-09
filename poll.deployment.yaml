@@ -16,7 +16,7 @@ spec:
         traefik.ingress.kubernetes.io/router.entrypoints: web
     spec:
       affinity:
-        podAntiAffinity:           # force les 2 replicas sur des nœuds différents
+        podAntiAffinity:           
           requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
               matchLabels:
