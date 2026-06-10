@@ -22,6 +22,8 @@ spec:
           limits:
             memory: "256Mi"
         env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
         - name: POSTGRES_DB
           valueFrom:
             configMapKeyRef:
