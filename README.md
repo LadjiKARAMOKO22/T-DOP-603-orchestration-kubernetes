@@ -11,7 +11,7 @@ La branche de reference du projet est `main`. Les manifests Kubernetes sont appl
 | `poll` | `default` | `epitechcontent/t-dop-600-poll:k8s` | 2 | Interface de vote, exposee par Traefik sur `poll.dop.io` |
 | `redis` | `default` | `redis:5.0` | 1 | File temporaire des votes |
 | `worker` | `default` | `epitechcontent/t-dop-600-worker:k8s` | 1 | Consomme Redis et ecrit dans PostgreSQL |
-| `postgres` | `default` | `postgres:9.6` | 1 | Base de donnees persistante |
+| `postgres` | `default` | `postgres:14` | 1 | Base de donnees persistante |
 | `result` | `default` | `epitechcontent/t-dop-600-result:k8s` | 2 | Interface des resultats, exposee par Traefik sur `result.dop.io` |
 | `traefik` | `kube-public` | `traefik:2.7` | 2 | Ingress controller et dashboard |
 | `cadvisor` | `kube-system` | `gcr.io/cadvisor/cadvisor:latest` | 1 par node | Monitoring des containers |
@@ -274,7 +274,7 @@ gke-gcloud-auth-plugin --version
 
 PostgreSQL en `Error` au demarrage :
 
-Le manifest definit `PGDATA=/var/lib/postgresql/data/pgdata` pour eviter l'initialisation PostgreSQL dans la racine du disque persistant. Reappliquer le deployment depuis `main` :
+Le manifest monte le volume PostgreSQL sur `/var/lib/postgresql/data` avec `subPath: pgdata` pour eviter l'initialisation dans la racine du disque persistant. Reappliquer le deployment depuis `main` :
 
 ```powershell
 git switch main
