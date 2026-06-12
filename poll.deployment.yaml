@@ -20,6 +20,7 @@ spec:
       annotations:
         traefik.ingress.kubernetes.io/router.entrypoints: web
     spec:
+      restartPolicy: Always
       affinity:
         podAntiAffinity:           # force les 2 replicas sur des nœuds différents
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -35,9 +36,6 @@ spec:
         resources:
           limits:
             memory: "128Mi"
-        env:
-        - name: REDIS_HOST
-          valueFrom:
-            configMapKeyRef:
-              name: redis
-              key: REDIS_HOST
+        envFrom:
+        - configMapRef:
+            name: redis
